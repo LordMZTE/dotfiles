@@ -8,25 +8,30 @@ using Lambda;
 final SITE_PLUGINS:Map<String, () -> ISitePlugin> = [];
 final SITE_STYLES = Macro.siteStyles();
 
+// A class added to elements we insert so that other userscripts know not to remove them.
+final KEEP_CLASS = "mzte-keep";
+
 function main() {
     var ownStyle = Browser.document.createStyleElement();
     ownStyle.innerHTML = Macro.fileContent("own_style.css");
+    ownStyle.classList.add(KEEP_CLASS);
 
     var style = Browser.document.createStyleElement();
     style.innerHTML = Macro.fileContent("style.css");
+    style.classList.add(KEEP_CLASS);
 
     Browser.document.addEventListener("DOMContentLoaded", () -> {
-        Browser.document.body.appendChild(ownStyle);
+        Browser.document.head.appendChild(ownStyle);
 
         if (!actions.ToggleStyleAction.blacklist.has(Browser.window.location.hostname)) {
-            Browser.document.body.appendChild(style);
+            Browser.document.head.appendChild(style);
         }
 
         final siteStyle = SITE_STYLES[Browser.window.location.hostname];
         if (siteStyle != null) {
             var siteStyleElem = Browser.document.createStyleElement();
             siteStyleElem.innerHTML = siteStyle;
-            Browser.document.body.appendChild(siteStyleElem);
+            Browser.document.head.appendChild(siteStyleElem);
             Browser.console.log("added site style: ", siteStyleElem);
         }
 
