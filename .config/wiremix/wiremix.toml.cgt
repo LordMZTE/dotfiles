@@ -1,0 +1,63 @@
+char_set = "mzte"
+theme = "catppuccin"
+
+[char_sets.mzte]
+<!
+local live_indicator = ""
+local off_indicator = ""
+local meter_left = ""
+local meter_right = ""
+
+local border = "Thick"
+!>
+    
+tab_marker_left = ""
+tab_marker_right = ""
+
+meter_center_left_inactive = "<% off_indicator %>"
+meter_center_right_inactive = "<% off_indicator %>"
+meter_center_left_active = "<% live_indicator %>"
+meter_center_right_active = "<% live_indicator %>"
+
+meter_left_active = "<% meter_left %>"
+meter_right_active = "<% meter_right %>"
+meter_left_overload = "<% meter_left %>"
+meter_right_overload = "<% meter_right %>"
+
+dropdown_border = "<% border %>"
+help_border = "<% border %>"
+
+[themes.catppuccin]
+<!
+local ctp = opt.catppuccin
+local col_default = ctp.lavender
+local col_sel_tab = ctp.mauve
+local col_dropdown = ctp.overlay1
+!>
+default_device = { fg = "#<% col_default %>" }
+default_stream = { fg = "#<% col_default %>" }
+selector = { fg = "#<% ctp.sapphire %>" }
+tab = { fg = "#<% ctp.subtext0 %>" }
+tab_selected = { fg = "#<% col_sel_tab %>", add_modifier = "BOLD" }
+tab_marker = { fg = "#<% col_sel_tab %>" }
+list_more = { fg = "#<% ctp.surface1 %>" }
+node_title = { fg = "#<% ctp.text %>" }
+node_target = { fg = "#<% ctp.flamingo %>" }
+volume = { fg = "#<% ctp.rosewater %>" }
+volume_empty = { fg = "#<% ctp.mantle %>" }
+volume_filled = { fg = "#<% ctp.maroon %>" }
+meter_inactive = { fg = "#<% ctp.mantle %>" }
+meter_active = { fg = "#<% ctp.green %>" }
+meter_overload = { fg = "#<% ctp.red %>" }
+meter_center_inactive = { fg = "#<% ctp.mantle %>" }
+meter_center_active = { fg = "#<% ctp.green %>" }
+config_device = { fg = "#<% ctp.text %>" }
+config_profile = { fg = "#<% ctp.flamingo %>" }
+dropdown_icon = { fg = "#<% col_dropdown %>" }
+dropdown_border = { fg = "#<% col_dropdown %>" }
+dropdown_item = { fg = "#<% ctp.text %>" }
+dropdown_selected = { bg = "#<% ctp.surface1 %>" }
+dropdown_more = { fg = "#<% ctp.surface1 %>" }
+help_border = { fg = "#<% col_dropdown %>" }
+help_item = { fg = "#<% ctp.text %>" }
+help_more = { fg = "#<% ctp.surface1 %>" }
