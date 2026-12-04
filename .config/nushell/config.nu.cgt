@@ -39,17 +39,17 @@ $env.config = {
         # Hide noisy external command fail errors
         exit_code: false
     }
-
-    keybindings: [
-        {
-            name: new_line_shift
-            modifier: shift
-            keycode: enter
-            mode: vi_insert
-            event: { edit: insertnewline }
-        },
-    ]
 }
+
+$env.config.keybindings ++= [
+    {
+        name: new_line_shift
+        modifier: shift
+        keycode: enter
+        mode: vi_insert
+        event: { edit: insertnewline }
+    },
+]
 
 <!
     local prefix = ".config/nushell/conf.d/"
