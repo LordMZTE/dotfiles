@@ -23,7 +23,7 @@ fn commandFn(
             try writer.writeByte(' ');
 
         if (needs_quote) {
-            try writer.writeByte('\'');
+            try writer.writeAll("$'");
             try writer.print("{f}", .{std.ascii.hexEscape(arg, .lower)});
             try writer.writeByte('\'');
         } else {
