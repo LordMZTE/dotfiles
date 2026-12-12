@@ -21,6 +21,14 @@ const browsers = &[_][]const u8{
 pub fn main(init: std.process.Init) !void {
     const alloc = init.gpa;
 
+    // Allow the user to override the browser. This is useful if it is desired to use a different
+    // browser in a certain environment, especially because xdg-open does not respect $BROWSER.
+    if (init.environ_map.get("MZTE_BROWSER_OVERRIDE")) |override| {
+        std.log.info("using browser override: {s}", .{override});
+        try start(alloc, init.io, init.minimal.args.vector, override);
+        return;
+    }
+
     var queries: [browsers.len]info.ProcessQuery = undefined;
     for (browsers, &queries) |b, *q|
         q.* = .{ .name = b };
