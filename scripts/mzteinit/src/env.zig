@@ -189,6 +189,16 @@ pub fn populateEnvironment(alloc: std.mem.Allocator, io: std.Io, env: *std.proce
         try env.put("LUA_CPATH", bufstream.buffered());
     }
 
+    // NU_VENDOR_AUTOLOAD_DIR
+    {
+        // Nushell only supports one user autoload dir. To install completions and other generated
+        // files somewhere, we declare our own directory we can write to.
+        try env.put(
+            "NU_VENDOR_AUTOLOAD_DIR",
+            try std.fmt.bufPrint(&buf, "{s}/.config/nushell/mzte-autoload.d", .{home}),
+        );
+    }
+
     return true;
 }
 

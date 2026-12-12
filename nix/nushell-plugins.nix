@@ -10,11 +10,11 @@
       src = pkgs.fetchFromGitHub {
         owner = "LordMZTE";
         repo = "nu_plugin_dbus";
-        rev = "ed3a2b5f15d015b8497f3957f854b22f1dfa186e";
-        hash = "sha256-dwlZbCbsCm5f2vFHVNfDae0/Ms7WCgL7Z83CC9W19Ks=";
+        rev = "afacd141416235cab4575017732749b94661d88f";
+        hash = "sha256-2PtkmmBT2M/Hc6f68d/x8SAKWquDiBZ8pRXYDC4Da04=";
       };
 
-      cargoHash = "sha256-ncKjbfRoSU+YBMZ9PKllj0q/VmdV146eWhu6/8sr3lA=";
+      cargoHash = "sha256-8e3/I8dyzt1bru8EuqwxrLPBE4m/k/LrPBmFRn17JRw=";
 
       nativeBuildInputs = with pkgs; [ pkg-config ];
       buildInputs = with pkgs; [ dbus ];
