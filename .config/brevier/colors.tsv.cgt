@@ -1,0 +1,16 @@
+<!
+local ctp = opt.catppuccin
+local colors = {
+    paper = ctp.base,
+    ink = ctp.text,
+    link = ctp.sapphire,
+    dim = ctp.subtext0,
+    keyword = ctp.mauve,
+    literal = ctp.green,
+    number = ctp.peach,
+    comment = ctp.surface2,
+}
+!>
+[dark]
+<! for k, v in pairs(colors) do !><% k .. "\t" .. v %>
+<! end !>
