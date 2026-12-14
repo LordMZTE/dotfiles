@@ -6,8 +6,8 @@
     .dependencies = .{
         .common = .{ .path = "../lib/common-zig" },
         .znvim = .{
-            .url = "git+https://git.mzte.de/LordMZTE/znvim.git#6709f0e6ed6899657bdf52c45021f15c96804042",
-            .hash = "N-V-__8AAJiRIwA5X9X52oydnXQZrt9FTvDAYXRNnzG4k618",
+            .url = "git+https://git.mzte.de/LordMZTE/znvim.git#c1fdec3d32a41a967262962e20bc84176f9886b9",
+            .hash = "dotfiles-0.0.0-vCbSlXmwHAC4_SYvUrExd4BHQng5Sknhz1zgiZeMIf-w",
             .lazy = true,
         },
     },

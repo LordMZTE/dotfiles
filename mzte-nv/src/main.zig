@@ -8,12 +8,11 @@ const c = ffi.c;
 
 const io = @import("io.zig");
 
-pub const version = "1.3.0";
+pub const version = "1.4.0";
 
 const modules = struct {
     const cmp = @import("modules/cmp.zig");
     const compile = @import("modules/compile.zig");
-    const cpbuf = @import("modules/cpbuf.zig");
     const fennel = @import("modules/fennel.zig");
     const inlay_hint = @import("modules/inlay_hint.zig");
     const jdtls = @import("modules/jdtls.zig");
@@ -89,7 +88,6 @@ export fn luaopen_mzte_nv(l_: ?*c.lua_State) c_int {
 
         .cmp = modules.cmp,
         .compile = modules.compile,
-        .cpbuf = modules.cpbuf,
         .fennel = modules.fennel,
         .inlay_hint = modules.inlay_hint,
         .jdtls = modules.jdtls,

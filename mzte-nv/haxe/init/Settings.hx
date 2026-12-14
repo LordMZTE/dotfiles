@@ -12,9 +12,6 @@ class Settings {
             Vim.env.PATH = '${toolspath}/bin:${Vim.env.PATH}';
         }
 
-        // CPBuf command
-        Vim.api.createUserCommand("CPBuf", MZTENv.cpbuf.copyBuf, {nargs: 0});
-
         // Compile Command
         Vim.api.createUserCommand("CompileConfig", () -> {
             MZTENv.compile.compilePath(Os.getenv("HOME") + "/.config/nvim");
