@@ -59,7 +59,6 @@ let
     "50-ufo" = plugin "nvim-ufo";
     "50-dap" = plugin "nvim-dap";
     "50-dapui" = plugin "nvim-dap-ui";
-    "50-recorder" = plugin "nvim-recorder";
     "50-lsp-progress" = plugin "lsp-progress.nvim";
     "50-mini" = plugin "mini.nvim";
     "50-codecompanion" = plugin "codecompanion.nvim";

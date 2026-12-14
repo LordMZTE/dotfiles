@@ -37,7 +37,6 @@ class Plugins {
             "nix-update",
             "nullls",
             "nvimtree",
-            "recorder",
             "telescope",
             "tterm",
             "overseer",
