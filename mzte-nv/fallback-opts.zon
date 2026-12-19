@@ -2,4 +2,5 @@
     .textwidth = 0,
     .font = "monospace",
     .openai_endpoints = .{},
+    .mcp_servers = .{},
 }

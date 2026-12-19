@@ -49,21 +49,19 @@
 
 (local def-adapter (. mztenv.reg.openai_endpoints 1 :name))
 
+;; MCP servers are configured through Confgen (cg.opt.mcp_servers) and passed
+;; in via the mzte-nv registry.  CodeCompanion's MCP implementation currently
+;; only supports stdio-based (command) servers, so HTTP-based ones are skipped
+;; here.
+(local mcp-servers
+       (collect [_ srv (ipairs (. mztenv.reg :mcp_servers))]
+         (if (. srv :cmd) (values srv.name {:cmd srv.cmd}))))
+
 (cc.setup {:adapters {:http adapters}
            :interactions {:chat {:adapter def-adapter}
                           :inline {:adapter def-adapter}
                           :cmd {:adapter def-adapter}}
-           :mcp {:servers {:fetch {:cmd [:podman
-                                         :run
-                                         :-i
-                                         :--rm
-                                         :docker.io/mcp/fetch]}
-                           :ddg-search {:cmd [:podman
-                                              :run
-                                              :-i
-                                              :--rm
-                                              :docker.io/mcp/duckduckgo]}
-                           :nu {:cmd [:nu :--mcp]}}}})
+           :mcp {:servers mcp-servers}})
 
 (vim.keymap.set :n :TC cc.chat kmopts)
 (vim.keymap.set [:n :v] :TP #(cc.inline {}) kmopts)

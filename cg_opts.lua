@@ -170,3 +170,16 @@ cg.opt.openai_endpoints = {
         -- default_model = "...",
     }
 }
+
+-- A list of MCP servers used for software that needs them, e.g. OpenCode and
+-- codecompanion.nvim.  Servers can either be command-based, using a
+-- `lib.confgen.cmd` command in the `cmd` field, or HTTP-based, using a `url`
+-- field (and optionally `headers`).  Note that not all consumers support both
+-- kinds of servers.
+cg.opt.mcp_servers = {
+    { name = "fetch", cmd = cmd.argv { "podman", "run", "-i", "--rm", "docker.io/mcp/fetch" } },
+    { name = "ddg-search", cmd = cmd.argv { "podman", "run", "-i", "--rm", "docker.io/mcp/duckduckgo" } },
+    { name = "nu", cmd = cmd.argv { "nu", "--mcp" } },
+    -- HTTP-based servers look like this:
+    -- { name = "example", url = "https://example.com/mcp", headers = { Authorization = "Bearer ..." } },
+}

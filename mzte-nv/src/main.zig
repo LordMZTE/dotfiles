@@ -119,6 +119,13 @@ fn lOnInit(l: *c.lua_State) !c_int {
     }
     c.lua_setfield(l, -2, "openai_endpoints");
 
+    c.lua_createtable(l, opts.mcp_servers.len, 0);
+    inline for (opts.mcp_servers, 1..) |srv, i| {
+        ffi.ser.luaPushAny(l, srv);
+        c.lua_rawseti(l, -2, i);
+    }
+    c.lua_setfield(l, -2, "mcp_servers");
+
     ffi.ser.luaPushAny(l, [_][]const u8{ "⬖", "⬘", "⬗", "⬙" });
     c.lua_setfield(l, -2, "spinner");
 

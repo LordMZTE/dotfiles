@@ -1,6 +1,16 @@
 <!
     tmpl:setAssumeDeterministic(true)
     local zon = require "lib.confgen.zon"
+
+    -- MCP server serialization logic, convert to argv as that's the only thing codecompanion
+    -- supports.
+    local function mcp_server(srv)
+        if srv.cmd then
+            return { name = srv.name, cmd = srv.cmd:toArgv() }
+        else
+            return { name = srv.name, url = srv.url, headers = srv.headers }
+        end
+    end
 !>
 .{
     .nix = <% zon.serialize(opt.nix) %>,
@@ -11,6 +21,12 @@
     .openai_endpoints = .{
         <! for _, remote in ipairs(opt.openai_endpoints) do !>
         <% zon.serialize(remote) %>,
+        <! end !>
+    },
+
+    .mcp_servers = .{
+        <! for _, srv in ipairs(opt.mcp_servers) do !>
+        <% zon.serialize(mcp_server(srv)) %>,
         <! end !>
     },
 }

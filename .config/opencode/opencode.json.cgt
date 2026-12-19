@@ -41,4 +41,35 @@ for _, v in ipairs(opt.openai_endpoints) do
         conf.providers[v.name] = provider_conf
     end
 end
+
+-- MCP servers.  OpenCode's local servers only accept argv commands, so shell
+-- commands are converted using `toArgv`.
+local mcp_servers = {}
+
+for _, v in ipairs(opt.mcp_servers) do
+    if v.url then
+        local srv = {
+            type = "remote",
+            url = v.url,
+            -- Don't auto-connect at startup
+            disabled = true,
+        }
+
+        if v.headers then
+            srv.headers = v.headers
+        end
+
+        mcp_servers[v.name] = srv
+    elseif v.cmd then
+        mcp_servers[v.name] = {
+            type = "local",
+            command = v.cmd:toArgv(),
+            disabled = true,
+        }
+    end
+end
+
+if next(mcp_servers) then
+    conf.mcp = { servers = mcp_servers }
+end
 !><% cg.fmt.json.serialize(conf) %>
