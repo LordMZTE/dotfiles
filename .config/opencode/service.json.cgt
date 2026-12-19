@@ -1,0 +1,2 @@
+<! -- The service architecture breaks in bubblewrap for some reason. !>
+{ "disabled": true }
