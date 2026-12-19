@@ -1,0 +1,44 @@
+<!
+-- Finds the model we want to use by default, picking the first `default_model` value we have in the
+-- config, if there is any.
+local function findDefaultModel()
+    for _, v in ipairs(opt.openai_endpoints) do
+        if v.default_model then return v.name .. "/" .. v.default_model end
+    end
+end
+
+local conf = {
+    ["$schema"] = "http://opencode.ai/config.json",
+    model = findDefaultModel(),
+    plugins = {
+        -- Needed to automatically query models from OpenAI-compatible servers
+        "opencode-models-discovery"
+    },
+    providers = {},
+}
+
+for _, v in ipairs(opt.openai_endpoints) do
+    -- special case to update existing provider
+    if v.name == "openrouter" then
+        conf.providers.openrouter = {
+            headers = v.headers,
+        }
+    else
+        local provider_conf = {
+            name = v.name,
+            package = "@opencode/ai/providers/openai-compatible",
+            settings = {
+                baseURL = v.base_url .. "/v1",
+                modelsDiscovery = { enabled = true },
+            },
+            headers = v.headers,
+        }
+
+        if v.headers and v.headers.Authorization then
+            provider_conf.settings.apiKey = string.gsub(v.headers.Authorization, "^Bearer ", "")
+        end
+
+        conf.providers[v.name] = provider_conf
+    end
+end
+!><% cg.fmt.json.serialize(conf) %>
