@@ -46,6 +46,9 @@ end
 -- commands are converted using `toArgv`.
 local mcp_servers = {}
 
+-- We want all MCP tools to be ask-to-confirm, so we generate policies for each.
+local mcp_permissions = {}
+
 for _, v in ipairs(opt.mcp_servers) do
     if v.url then
         local srv = {
@@ -67,9 +70,20 @@ for _, v in ipairs(opt.mcp_servers) do
             disabled = true,
         }
     end
+
+    local action = string.gsub(v.name, "[^%w_%-]", "_") .. "_*"
+    table.insert(mcp_permissions, {
+        action = action,
+        resource = "*",
+        effect = "ask",
+    })
 end
 
 if next(mcp_servers) then
     conf.mcp = { servers = mcp_servers }
+end
+
+if next(mcp_permissions) then
+    conf.permissions = mcp_permissions
 end
 !><% cg.fmt.json.serialize(conf) %>
