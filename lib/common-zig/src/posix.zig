@@ -175,3 +175,25 @@ pub fn sendmsg(fd: std.posix.fd_t, msg: *const std.posix.msghdr_const, flags: u3
 
     return @intCast(rc);
 }
+
+pub fn tcgetattr(fd: std.posix.fd_t) !std.os.linux.termios {
+    while (true) {
+        var t: std.posix.termios = undefined;
+        switch (std.os.linux.errno(std.os.linux.tcgetattr(fd, &t))) {
+            .SUCCESS => return t,
+            .INTR => continue,
+            .NOTTY => return error.NotATerminal,
+            else => return error.Unexpected,
+        }
+    }
+}
+
+pub fn tcsetattr(fd: std.posix.fd_t, t: *const std.os.linux.termios) !void {
+    while (true) {
+        switch (std.os.linux.errno(std.os.linux.tcsetattr(fd, .NOW, t))) {
+            .SUCCESS => return,
+            .INTR => continue,
+            else => return error.Unexpected,
+        }
+    }
+}

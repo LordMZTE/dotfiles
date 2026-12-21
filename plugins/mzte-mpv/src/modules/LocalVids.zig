@@ -1,4 +1,5 @@
 const std = @import("std");
+const common = @import("common");
 
 const opts = @import("opts");
 
@@ -372,11 +373,11 @@ fn promptForDeletion(io: std.Io, file: []const u8) !bool {
     try writer.interface.print("delete file '{s}'? [Y/N] ", .{file});
     try writer.interface.flush();
 
-    const old_termios = try std.posix.tcgetattr(std.posix.STDIN_FILENO);
+    const old_termios = try common.posix.tcgetattr(std.posix.STDIN_FILENO);
     var new_termios = old_termios;
     new_termios.lflag.ICANON = false; // No line buffering
-    try std.posix.tcsetattr(std.posix.STDIN_FILENO, .NOW, new_termios);
-    defer std.posix.tcsetattr(std.posix.STDIN_FILENO, .NOW, old_termios) catch {};
+    try common.posix.tcsetattr(std.posix.STDIN_FILENO, &new_termios);
+    defer common.posix.tcsetattr(std.posix.STDIN_FILENO, &old_termios) catch {};
 
     var answer: [1]u8 = undefined;
     var reader = std.Io.File.stdin().reader(io, &answer);

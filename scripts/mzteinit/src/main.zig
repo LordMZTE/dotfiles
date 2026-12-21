@@ -221,11 +221,11 @@ fn ui(io: std.Io, w: *std.Io.Writer, entries: []command.Command) !command.Comman
 
     try w.flush();
 
-    const old_termios = try std.posix.tcgetattr(std.posix.STDIN_FILENO);
+    const old_termios = try common.posix.tcgetattr(std.posix.STDIN_FILENO);
     var new_termios = old_termios;
     new_termios.lflag.ICANON = false; // No line buffering
     new_termios.lflag.ECHO = false; // No echoing stuff
-    try std.posix.tcsetattr(std.posix.STDIN_FILENO, .NOW, new_termios);
+    try common.posix.tcsetattr(std.posix.STDIN_FILENO, &new_termios);
 
     var cmd: ?command.Command = null;
     var c: [1]u8 = undefined;
@@ -247,7 +247,7 @@ fn ui(io: std.Io, w: *std.Io.Writer, entries: []command.Command) !command.Comman
             try w.flush();
         }
     }
-    try std.posix.tcsetattr(std.posix.STDIN_FILENO, .NOW, old_termios);
+    try common.posix.tcsetattr(std.posix.STDIN_FILENO, &old_termios);
 
     return cmd.?;
 }
