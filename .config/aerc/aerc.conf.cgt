@@ -17,7 +17,7 @@ icon-unknown=✘
 icon-invalid=⚠
 
 [compose]
-file-picker-cmd=nfm --selector
+file-picker-cmd=xplr
 empty-subject-warning=true
 
 [filters]
