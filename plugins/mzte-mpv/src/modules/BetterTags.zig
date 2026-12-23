@@ -52,18 +52,18 @@ fn onMetaChange(self: *BetterTags, mpv: *c.mpv_handle, io: std.Io) !void {
     };
     defer c.mpv_free_node_contents(&meta_node);
     std.debug.assert(meta_node.format == c.MPV_FORMAT_NODE_MAP);
+    const meta_list = meta_node.u.list.*;
 
     var title: ?[]const u8 = null;
     var description: ?[]const u8 = null;
     var other_fields: std.StringArrayHashMapUnmanaged([]const u8) = .empty;
     defer other_fields.deinit(std.heap.c_allocator);
 
-    var i: usize = 0;
-    while (meta_node.u.list.*.keys[i] != null) : (i += 1) {
-        const val_node = meta_node.u.list.*.values[i];
+    const n_nodes: usize = @intCast(meta_list.num);
+    for (meta_list.keys[0..n_nodes], meta_list.values[0..n_nodes]) |key_cstr, val_node| {
         if (val_node.format != c.MPV_FORMAT_STRING) continue;
 
-        const key = std.mem.span(meta_node.u.list.*.keys[i]);
+        const key = std.mem.span(key_cstr);
         const value = std.mem.span(val_node.u.string);
 
         if (std.ascii.eqlIgnoreCase(key, "title")) {
@@ -76,6 +76,7 @@ fn onMetaChange(self: *BetterTags, mpv: *c.mpv_handle, io: std.Io) !void {
         }
     }
 
+    var title_buf: [1024]u8 = undefined;
     if (title == null) {
         // fall back to getting title from `media-title`
         var media_title_cstr: ?[*:0]const u8 = null;
@@ -85,10 +86,13 @@ fn onMetaChange(self: *BetterTags, mpv: *c.mpv_handle, io: std.Io) !void {
             c.MPV_FORMAT_STRING,
             @ptrCast(&media_title_cstr),
         ));
+        defer c.mpv_free(@constCast(media_title_cstr));
 
-        // This shouldn't happen according to the docs of mpv_get_property, but it does sometimes,
-        // randomly.
-        if (media_title_cstr) |t| title = std.mem.span(t);
+        const media_title = std.mem.span(media_title_cstr.?);
+
+        if (media_title.len > title_buf.len) return error.BufferOverflow;
+        @memcpy(title_buf[0..media_title.len], media_title);
+        title = title_buf[0..media_title.len];
     }
 
     var out_buf: [1024]u8 = undefined;
